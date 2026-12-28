@@ -36,7 +36,7 @@ const ALLOWED_ORIGIN = "https://lergio.github.io"; // el origen nunca incluye el
 const UPSTREAM = "https://api.myanimelist.net/v2";
 const LIST_PATH_RE = /^\/users\/[^/]+\/animelist$/;
 const DETAILS_PATH_RE = /^\/anime\/\d+$/;
-const ALLOWED_STATUS = new Set(["plan_to_watch", "on_hold"]);
+const ALLOWED_STATUS = new Set(["plan_to_watch", "on_hold", "watching", "completed"]);
 
 function corsHeaders() {
   return {
