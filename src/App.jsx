@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useWatchlist } from './hooks/useWatchlist'
 import { useRoulette } from './hooks/useRoulette'
 import { useMyList } from './hooks/useMyList'
+import { useTheme } from './hooks/useTheme'
 import UserForm from './components/UserForm'
 import Wheel from './components/Wheel'
 import ResultCard from './components/ResultCard'
@@ -9,6 +10,7 @@ import Actions from './components/Actions'
 import Filters from './components/Filters'
 import History from './components/History'
 import ListView from './components/ListView'
+import ThemeToggle from './components/ThemeToggle'
 
 const VIEWS = [
   { key: 'ruleta', label: 'Ruleta' },
@@ -19,6 +21,7 @@ export default function App() {
   const { initialUser, user, animes, loading, error, load } = useWatchlist()
   const r = useRoulette(animes)
   const myList = useMyList(user)
+  const { theme, toggle: toggleTheme } = useTheme()
   const [view, setView] = useState('ruleta')
   const busy = r.spinning || r.checking
 
@@ -39,35 +42,40 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-12 pt-7">
-      <header className="mb-5">
-        <h1 className="mb-1.5 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.1] tracking-tight">
-          ¿Qué anime empiezo?
-        </h1>
-        {view === 'ruleta' ? (
-          <>
-            <p className="text-muted">
-              {r.total
-                ? `${r.pool.length} de ${r.total} animes en la ruleta`
-                : 'Cargá tu lista de MyAnimeList para armar la ruleta.'}
-            </p>
-            {r.upcomingCount > 0 && (
-              <p className="text-sm text-muted">
-                {r.upcomingCount}{' '}
-                {r.upcomingCount === 1 ? 'todavía no se emitió' : 'todavía no se emitieron'} y no
-                participan del sorteo.
+      <header className="mb-5 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="mb-1.5 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.1] tracking-tight">
+            ¿Qué anime empiezo?
+          </h1>
+          {view === 'ruleta' ? (
+            <>
+              <p className="text-muted">
+                {r.total
+                  ? `${r.pool.length} de ${r.total} animes en la ruleta`
+                  : 'Cargá tu lista de MyAnimeList para armar la ruleta.'}
               </p>
-            )}
-            {r.blockedCount > 0 && (
-              <p className="text-sm text-muted">
-                {r.blockedCount}{' '}
-                {r.blockedCount === 1 ? 'secuela quedó fuera' : 'secuelas quedaron fuera'} del
-                sorteo porque su precuela sigue pendiente.
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="text-muted">Tus animes en curso y completados de MyAnimeList.</p>
-        )}
+              {r.upcomingCount > 0 && (
+                <p className="text-sm text-muted">
+                  {r.upcomingCount}{' '}
+                  {r.upcomingCount === 1 ? 'todavía no se emitió' : 'todavía no se emitieron'} y
+                  no participan del sorteo.
+                </p>
+              )}
+              {r.blockedCount > 0 && (
+                <p className="text-sm text-muted">
+                  {r.blockedCount}{' '}
+                  {r.blockedCount === 1 ? 'secuela quedó fuera' : 'secuelas quedaron fuera'} del
+                  sorteo porque su precuela sigue pendiente.
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="text-muted">Tus animes en curso y completados de MyAnimeList.</p>
+          )}
+        </div>
+
+        {/* Se bloquea mientras gira: la ruleta se vuelve a dibujar con los colores nuevos */}
+        <ThemeToggle theme={theme} onToggle={toggleTheme} disabled={busy} />
       </header>
 
       <UserForm
@@ -97,7 +105,14 @@ export default function App() {
 
       {view === 'ruleta' ? (
         <main className="mt-7 grid gap-9 md:grid-cols-2 md:items-start lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-12">
-          <Wheel segs={r.segs} rotation={r.rotation} plan={r.plan} onFinish={r.finishSpin} />
+          {/* key={theme}: al cambiar de tema el canvas se redibuja con los colores nuevos */}
+          <Wheel
+            key={theme}
+            segs={r.segs}
+            rotation={r.rotation}
+            plan={r.plan}
+            onFinish={r.finishSpin}
+          />
 
           <section className="flex min-w-0 flex-col gap-5">
             <ResultCard current={r.current} spinning={r.spinning} placeholder={placeholder} />
