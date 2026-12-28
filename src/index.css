@@ -14,7 +14,25 @@
   --font-display: "Dela Gothic One", "Arial Black", "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Tema oscuro: es el de por defecto. El botón de arriba a la derecha cambia el
+   atributo data-theme de <html> ("dark" o "light") y guarda la elección. */
 :root {
+  --page: #14121f;
+  --surface: #201c33;
+  --ink: #f2eef8;
+  --muted: #a79fc0;
+  --line: #382f55;
+  --accent: #ffc95c;
+  --on-accent: #1a1526;
+  --danger: #ff8f85;
+  /* los lee el canvas de la ruleta */
+  --rim: #0c0a14;
+  --hub: #201c33;
+  --lamp: #ffc95c;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
   --page: #f6f3fb;
   --surface: #ffffff;
   --ink: #1a1526;
@@ -23,27 +41,10 @@
   --accent: #3b3fd0;
   --on-accent: #ffffff;
   --danger: #b3261e;
-  /* los lee el canvas de la ruleta */
   --rim: #1a1526;
   --hub: #ffffff;
   --lamp: #ffc95c;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #14121f;
-    --surface: #201c33;
-    --ink: #f2eef8;
-    --muted: #a79fc0;
-    --line: #382f55;
-    --accent: #ffc95c;
-    --on-accent: #1a1526;
-    --danger: #ff8f85;
-    --rim: #0c0a14;
-    --hub: #201c33;
-    --lamp: #ffc95c;
-  }
+  color-scheme: light;
 }
 
 @layer base {
