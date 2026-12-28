@@ -80,12 +80,12 @@ export default function ListCard({ anime: a, kind, streaming, streamingLoading }
           ))}
         </div>
 
-        {kind === 'completed' && (
-          <p className="text-[.9rem] text-muted">
-            Empezado: {formatDate(a.startedOn) ?? '—'} · Terminado:{' '}
-            {formatDate(a.finishedOn) ?? '—'}
-          </p>
-        )}
+        <p className="text-[.9rem] text-muted">
+          Empezado: {formatDate(a.startedOn) ?? '—'}
+          {(kind === 'completed' || a.finishedOn) && (
+            <> · Terminado: {formatDate(a.finishedOn) ?? '—'}</>
+          )}
+        </p>
 
         <div className="mt-auto pt-1">
           <StreamingLinks
