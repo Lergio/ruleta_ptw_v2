@@ -28,7 +28,8 @@ Un selector arriba cambia entre la ruleta y tu lista, que oculta todo lo de la r
 
 ### General
 
-- Tema claro/oscuro automático y diseño responsivo.
+- Tema oscuro por defecto, con un botón (luna/sol) arriba a la derecha para cambiar a claro; tu elección se recuerda en el navegador.
+- Diseño responsivo.
 
 ## Stack
 
