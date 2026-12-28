@@ -1,7 +1,7 @@
 import { PROXY_URL } from './constants'
 
 // Cliente de la API v2 de MyAnimeList, siempre a través de tu proxy en Cloudflare.
-//   GET /users/{usuario}/animelist
+//   GET /users/{usuario}/animelist   (plan_to_watch, on_hold, watching, completed)
 //   GET /anime/{id}   (solo para precuela y secuela)
 
 const PAGE_SIZE = 1000
@@ -84,7 +84,7 @@ async function fetchStatus(username, status) {
 }
 
 // Convierte un item de MAL en el formato que usa la app:
-// { id, t, y, e, w, s, yr, img, genres, durMin, u }
+// { id, t, y, e, w, s, yr, img, genres, durMin, u, score, startedOn, finishedOn, updatedAt }
 function toAnime(item) {
   const node = item.node || {}
   const ls = item.list_status || {}
@@ -106,6 +106,11 @@ function toAnime(item) {
     genres,
     durMin: durSec > 0 ? Math.round(durSec / 60) : null,
     u: upcoming,
+    // datos propios del usuario en su lista (0 = sin puntuar)
+    score: ls.score || 0,
+    startedOn: ls.start_date || null,
+    finishedOn: ls.finish_date || null,
+    updatedAt: ls.updated_at || null,
   }
 }
 
@@ -118,6 +123,17 @@ export async function fetchWatchlist(username) {
     if (a.id != null && !byId.has(a.id)) byId.set(a.id, a)
   })
   return [...byId.values()].sort((x, y) => x.t.localeCompare(y.t))
+}
+
+// Lista completa de un estado (watching, completed…), sin duplicados y sin ordenar
+export async function fetchUserList(username, status) {
+  const items = await fetchStatus(username, status)
+  const byId = new Map()
+  items.forEach((item) => {
+    const a = toAnime(item)
+    if (a.id != null && !byId.has(a.id)) byId.set(a.id, a)
+  })
+  return [...byId.values()]
 }
 
 // Precuela y secuela (si existen) de un anime puntual
