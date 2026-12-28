@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { fetchUserList } from '../lib/mal'
+import { fetchUserList } from '../lib/mal.js'
 
 const EMPTY = { items: null, loading: false, error: '' }
 
