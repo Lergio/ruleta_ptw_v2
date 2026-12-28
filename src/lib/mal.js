@@ -71,7 +71,7 @@ async function fetchStatus(username, status) {
       limit: PAGE_SIZE,
       offset,
       fields:
-        'list_status,media_type,num_episodes,start_date,status,main_picture,genres,average_episode_duration',
+        'list_status{start_date,finish_date},media_type,num_episodes,start_date,status,main_picture,genres,average_episode_duration',
       nsfw: 'true',
     })
     const data = Array.isArray(page.data) ? page.data : []
