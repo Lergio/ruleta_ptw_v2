@@ -130,7 +130,7 @@ export default function App() {
           </section>
         </main>
       ) : (
-        <ListView user={user} myList={myList} />
+        <ListView key={user} user={user} myList={myList} />
       )}
     </div>
   )
