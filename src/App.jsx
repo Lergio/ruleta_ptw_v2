@@ -70,7 +70,7 @@ export default function App() {
               )}
             </>
           ) : (
-            <p className="text-muted">Tus animes en curso y completados de MyAnimeList.</p>
+            <p className="text-muted">Tu lista de MyAnimeList: viendo, completados, en espera, abandonados y plan to watch.</p>
           )}
         </div>
 
