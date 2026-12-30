@@ -34,10 +34,14 @@ function Cover({ src }) {
 
 // kind: 'watching' | 'completed'
 export default function ListCard({ anime: a, kind, streaming, streamingLoading }) {
+  // Progreso en los que ya empezaste; en plan to watch no tiene sentido (ni "Sin puntuar")
+  const pending = kind === 'plan_to_watch'
+  const showProgress = kind === 'watching' || kind === 'on_hold' || kind === 'dropped'
+
   const bits = [
     a.yr ? String(a.yr) : null,
-    a.score > 0 ? `★ ${a.score}/10` : 'Sin puntuar',
-    kind === 'watching'
+    a.score > 0 ? `★ ${a.score}/10` : pending ? null : 'Sin puntuar',
+    showProgress
       ? a.e > 0
         ? `Viste ${a.w} de ${a.e}`
         : `Viste ${a.w} ${a.w === 1 ? 'episodio' : 'episodios'}`
@@ -80,12 +84,18 @@ export default function ListCard({ anime: a, kind, streaming, streamingLoading }
           ))}
         </div>
 
-        <p className="text-[.9rem] text-muted">
-          Empezado: {formatDate(a.startedOn) ?? '—'}
-          {(kind === 'completed' || a.finishedOn) && (
-            <> · Terminado: {formatDate(a.finishedOn) ?? '—'}</>
-          )}
-        </p>
+        {(!pending || a.startedOn || a.finishedOn) && (
+          <p className="text-[.9rem] text-muted">
+            Empezado: {formatDate(a.startedOn) ?? '—'}
+            {(kind === 'completed' || a.finishedOn) && (
+              <>
+                {' '}
+                · {kind === 'completed' || kind === 'watching' ? 'Terminado' : 'Fin'}:{' '}
+                {formatDate(a.finishedOn) ?? '—'}
+              </>
+            )}
+          </p>
+        )}
 
         <div className="mt-auto pt-1">
           <StreamingLinks
