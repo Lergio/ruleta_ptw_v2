@@ -21,8 +21,8 @@ Ruleta que elige por vos qué anime empezar (o retomar), armada con tu lista de 
 
 Un selector arriba cambia entre la ruleta y tu lista, que oculta todo lo de la ruleta.
 
-- Pestañas **Viendo** y **Completados**, que se descargan recién al abrirlas (botón "Actualizar" para volver a pedirlas).
-- Cada tarjeta muestra portada, título (con link a MyAnimeList), géneros, tipo, año de estreno, puntuación, fecha de inicio y de fin (la de fin, solo en completados o si existe), y los links de streaming. En "Viendo" también indica cuántos episodios llevás.
+- Pestañas **Viendo**, **Completados**, **En espera**, **Abandonados** y **Plan to watch**, que se descargan recién al abrirlas (botón "Actualizar" para volver a pedirlas).
+- Cada tarjeta muestra portada, título (con link a MyAnimeList), géneros, tipo, año de estreno, puntuación, fecha de inicio y de fin (la de fin, solo en completados o si existe), y los links de streaming. En viendo, en espera y abandonados también indica cuántos episodios viste.
 - Paginación (24 por página), buscador por título (sin distinguir tildes ni mayúsculas) y orden por más recientes, puntuación, título o año.
 - Al cargar otro usuario, la vista vuelve a empezar desde la primera página.
 
@@ -54,7 +54,7 @@ navegador → Cloudflare Worker → API de MyAnimeList   (listas, fichas, precue
 navegador → API de AniList                           (solo links de streaming)
 ```
 
-- El worker solo acepta pedidos GET desde el dominio de la app, a las rutas `/users/{usuario}/animelist` (estados `plan_to_watch`, `on_hold`, `watching` y `completed`) y `/anime/{id}`.
+- El worker solo acepta pedidos GET desde el dominio de la app, a las rutas `/users/{usuario}/animelist` (estados `plan_to_watch`, `on_hold`, `watching`, `completed` y `dropped`) y `/anime/{id}`.
 - A AniList se le consulta por el ID de MyAnimeList de cada anime, así que no hace falta buscar por título. En la vista de lista, los links de toda una página se piden en un solo pedido.
 - Las precuelas de un anime se consultan al sortearlo y quedan en memoria mientras la app siga abierta.
 
