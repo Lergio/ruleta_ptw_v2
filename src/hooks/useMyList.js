@@ -3,8 +3,11 @@ import { fetchUserList } from '../lib/mal'
 
 const EMPTY = { items: null, loading: false, error: '' }
 
-// Listas "watching" y "completed" del usuario. Se descargan solo cuando se abren
-// (load) y quedan en memoria mientras la app siga abierta.
+// Estados de MyAnimeList que muestra la vista "Mi lista"
+const STATUSES = ['watching', 'completed', 'on_hold', 'dropped', 'plan_to_watch']
+
+// Listas del usuario por estado. Cada una se descarga solo cuando se abre (load)
+// y queda en memoria mientras la app siga abierta.
 export function useMyList(user) {
   const [store, setStore] = useState({})
   const started = useRef(new Set())
@@ -38,7 +41,7 @@ export function useMyList(user) {
     [user],
   )
 
-  // Vuelve a descargar una lista (por ejemplo, después de completar algo en MAL)
+  // Vuelve a descargar una lista (por ejemplo, después de cambiar algo en MAL)
   const reload = useCallback(
     (status) => {
       started.current.delete(`${user}:${status}`)
@@ -47,10 +50,7 @@ export function useMyList(user) {
     [user, load],
   )
 
-  return {
-    watching: store[`${user}:watching`] ?? EMPTY,
-    completed: store[`${user}:completed`] ?? EMPTY,
-    load,
-    reload,
-  }
+  // { watching, completed, on_hold, dropped, plan_to_watch, load, reload }
+  const lists = Object.fromEntries(STATUSES.map((s) => [s, store[`${user}:${s}`] ?? EMPTY]))
+  return { ...lists, load, reload }
 }
