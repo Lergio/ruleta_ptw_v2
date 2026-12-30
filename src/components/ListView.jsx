@@ -5,9 +5,13 @@ import Pagination from './Pagination'
 
 const PAGE_SIZE = 24
 
+// key = estado de MyAnimeList
 const TABS = [
   { key: 'watching', label: 'Viendo', empty: 'No tenés animes en curso.' },
   { key: 'completed', label: 'Completados', empty: 'Todavía no completaste ningún anime.' },
+  { key: 'on_hold', label: 'En espera', empty: 'No tenés animes en espera.' },
+  { key: 'dropped', label: 'Abandonados', empty: 'No abandonaste ningún anime.' },
+  { key: 'plan_to_watch', label: 'Plan to watch', empty: 'No tenés animes en plan to watch.' },
 ]
 
 const byTitle = (a, b) => a.t.localeCompare(b.t)
